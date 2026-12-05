@@ -1,0 +1,136 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:DemoApp"
+        xmlns:fx="clr-namespace:XamlTemplates.FX.Avalonia;assembly=XamlTemplates.FX.Avalonia"
+        x:Class="DemoApp.MainWindow" x:DataType="local:ShaderTuningModel"
+        Title="Avalonia Liquid Glass Effect" Width="1080" Height="760"
+        MinWidth="780" MinHeight="560" WindowStartupLocation="CenterScreen"
+        Background="Transparent" TransparencyLevelHint="Transparent"
+        ExtendClientAreaToDecorationsHint="True" WindowDecorations="BorderOnly"
+        ExtendClientAreaTitleBarHeightHint="48">
+  <Window.DataTemplates>
+    <DataTemplate DataType="local:NumericSetting" x:DataType="local:NumericSetting">
+      <StackPanel Margin="0,0,0,8">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Text="{Binding Label}" FontSize="12" Foreground="#D8DEF0" />
+          <TextBlock Grid.Column="1" Text="{Binding DisplayValue}" FontSize="12" Foreground="#B2A5FF" />
+        </Grid>
+        <Slider Value="{Binding Value, Mode=TwoWay}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}"
+                SmallChange="{Binding Step}" LargeChange="{Binding Step}" AutomationProperties.Name="{Binding Label}" />
+      </StackPanel>
+    </DataTemplate>
+  </Window.DataTemplates>
+  <fx:GlassPanel x:Name="Material" UseStaticBackdrop="True" FallbackBrush="#101522" CornerRadius="16">
+    <Border BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="16">
+      <Grid RowDefinitions="48,*,44">
+        <Grid ColumnDefinitions="*,Auto" Background="#32101422">
+          <Grid PointerPressed="DragWindow" Background="Transparent">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center" Margin="22,0">
+              <Border Background="#A78BFA" Width="8" Height="8" CornerRadius="4" />
+              <TextBlock Text="AVALONIA / LIQUID GLASS" FontSize="11" LetterSpacing="1.6" FontWeight="SemiBold" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" Margin="0,5,8,5">
+            <Button Content="&#x2212;" Click="MinimizeWindow" Background="Transparent" Width="36" AutomationProperties.Name="Minimize" />
+            <Button Content="&#x25A1;" Click="MaximizeWindow" Background="Transparent" Width="36" AutomationProperties.Name="Maximize or restore" />
+            <Button Content="&#x00D7;" Click="CloseWindow" Background="Transparent" Width="36" AutomationProperties.Name="Close" />
+          </StackPanel>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,320">
+          <Grid Margin="28,28,28,22" RowDefinitions="Auto,*,Auto">
+            <StackPanel Spacing="8">
+              <TextBlock Text="A MATERIAL YOU CAN FEEL" Classes="caption" />
+              <TextBlock Text="Liquid Glass." FontSize="44" FontWeight="SemiBold" LetterSpacing="-1.6" />
+              <TextBlock Text="Your desktop, through a different lens." FontSize="15" Foreground="#E5E8F4" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" VerticalAlignment="Bottom" Margin="0,24,0,24" Spacing="12">
+              <Border Background="#50111624" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="14" Padding="18">
+                <StackPanel Spacing="6">
+                  <TextBlock Text="Move it. Resize it. Make it yours." FontSize="18" FontWeight="SemiBold" />
+                  <TextBlock Classes="muted" Text="Drag the top bar over another window. Adjust the optics and watch the background bend at the edges." />
+                </StackPanel>
+              </Border>
+              <Grid ColumnDefinitions="*,*">
+                <Border Background="#50111624" CornerRadius="12" Padding="16" Margin="0,0,6,0" BorderBrush="#26FFFFFF" BorderThickness="1">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="LIVE MATERIAL" Classes="caption" />
+                    <TextBlock Text="Real pixels.&#10;Real refraction." FontSize="17" FontWeight="Medium" />
+                  </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="#50111624" CornerRadius="12" Padding="16" Margin="6,0,0,0" BorderBrush="#26FFFFFF" BorderThickness="1">
+                  <StackPanel Spacing="6">
+                    <TextBlock Text="BUILT WITH AVALONIA" Classes="caption" />
+                    <TextBlock Text="C# + XAML.&#10;One GLSL shader." FontSize="17" FontWeight="Medium" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Spacing="8">
+              <TextBlock Text="ORDINARY CONTROLS. EXTRAORDINARY BACKDROP." Classes="caption" FontSize="10" />
+              <TextBox x:Name="Draft" Text="Try typing here — this is an ordinary Avalonia TextBox." TextWrapping="Wrap" MinHeight="62" CornerRadius="10" Background="#70111624" AutomationProperties.Name="Demo note" />
+            </StackPanel>
+          </Grid>
+          <Border Grid.Column="1" Background="#E9141927" BorderBrush="#20FFFFFF" BorderThickness="1,0,0,0">
+            <Grid RowDefinitions="Auto,*">
+              <Grid Margin="20,20,20,16" ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="3">
+                  <TextBlock Text="Make it your glass" FontSize="18" FontWeight="SemiBold" />
+                  <TextBlock Text="Live shader controls" Classes="muted" FontSize="12" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="Reset" Command="{Binding ResetCommand}" VerticalAlignment="Center" Padding="10,6" AutomationProperties.Name="Reset shader defaults" />
+              </Grid>
+              <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="20,0,20,20" Spacing="10">
+                  <TextBlock Text="GEOMETRY" Classes="caption" Margin="0,0,0,4" />
+                  <ItemsControl ItemsSource="{Binding GeometryControls}" />
+                  <TextBlock Text="OPTICS" Classes="caption" Margin="0,6,0,4" />
+                  <ItemsControl ItemsSource="{Binding OpticsControls}" />
+                  <TextBlock Text="COLOR" Classes="caption" Margin="0,6,0,4" />
+                  <ItemsControl ItemsSource="{Binding ColorControls}" />
+                  <TextBlock Text="Tint color / #RRGGBB" FontSize="12" />
+                  <TextBox Text="{Binding TintHex, Mode=TwoWay}" AutomationProperties.Name="Tint color" />
+                  <TextBlock Text="{Binding TintError}" IsVisible="{Binding HasTintError}" Foreground="#FFB4AB" TextWrapping="Wrap" FontSize="12" />
+                  <TextBlock Text="Raise tint strength above zero to see the color." Classes="muted" FontSize="11" />
+                  <Separator Margin="0,10" />
+                  <TextBlock Text="MATERIAL" Classes="caption" />
+                  <CheckBox x:Name="EffectsToggle" Content="Enable glass effect" IsChecked="True" IsCheckedChanged="MaterialChanged" />
+                  <CheckBox x:Name="StaticToggle" Content="Synthetic backdrop (no capture)" IsChecked="True" IsCheckedChanged="MaterialChanged" />
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="Render rate cap" VerticalAlignment="Center" FontSize="12" />
+                    <ComboBox Grid.Column="1" x:Name="RateChoice" SelectedIndex="2" SelectionChanged="RateChanged" Width="100" AutomationProperties.Name="Render rate cap">
+                      <ComboBoxItem Content="15 FPS" /><ComboBoxItem Content="30 FPS" /><ComboBoxItem Content="60 FPS" />
+                    </ComboBox>
+                  </Grid>
+                  <TextBlock Text="The cap is a setting, not measured display FPS." Classes="muted" FontSize="11" />
+                  <Button Content="Reload shader / retry" Click="RetryMaterial" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+                  <Separator Margin="0,10" />
+                  <StackPanel x:Name="RecordingPanel" x:DataType="local:RecordingCaptureModel" Spacing="10">
+                    <TextBlock Text="SCREEN RECORDING" Classes="caption" />
+                    <TextBlock Text="Capture one background window so the glass itself can appear in your recording." Classes="muted" FontSize="12" />
+                    <Button Content="Refresh windows" Command="{Binding RefreshCommand}" />
+                    <ComboBox ItemsSource="{Binding Windows}" SelectedItem="{Binding SelectedWindow, Mode=TwoWay}" HorizontalAlignment="Stretch" PlaceholderText="Choose a background window" AutomationProperties.Name="Capture source window">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="local:RecordingCaptureModel+CaptureWindow">
+                          <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" MaxWidth="240" />
+                        </DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <CheckBox Content="Enable recording mode" IsChecked="{Binding IsRecording, Mode=TwoWay}" IsEnabled="{Binding CanToggleRecording}" />
+                    <TextBlock Text="{Binding StatusText}" Classes="muted" FontSize="11" />
+                  </StackPanel>
+                  <TextBlock x:Name="ErrorText" Foreground="#FFB4AB" TextWrapping="Wrap" FontSize="12" />
+                </StackPanel>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </Grid>
+        <Border Grid.Row="2" Background="#C5101420" BorderBrush="#20FFFFFF" BorderThickness="0,1,0,0">
+          <Grid ColumnDefinitions="*,Auto" Margin="20,0">
+            <TextBlock x:Name="StatusText" Text="Preparing material…" VerticalAlignment="Center" FontSize="11" TextTrimming="CharacterEllipsis" />
+            <TextBlock Grid.Column="1" Text="XamlTemplates.FX / Avalonia" Foreground="#AB9AF2" VerticalAlignment="Center" FontSize="11" Margin="12,0,0,0" />
+          </Grid>
+        </Border>
+      </Grid>
+    </Border>
+  </fx:GlassPanel>
+</Window>

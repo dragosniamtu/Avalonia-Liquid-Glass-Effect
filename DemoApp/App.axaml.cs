@@ -1,0 +1,17 @@
+using Avalonia;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Markup.Xaml;
+
+namespace DemoApp;
+
+public partial class App : Application
+{
+    internal static LaunchOptions Options { get; set; } = new(false, false, false, false, null);
+    public override void Initialize() => AvaloniaXamlLoader.Load(this);
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            desktop.MainWindow = new MainWindow(Options);
+        base.OnFrameworkInitializationCompleted();
+    }
+}
